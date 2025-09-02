@@ -1,0 +1,68 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://projectile/BaseProjectile.tscn" type="PackedScene" id=1]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/Bottle/Bottle1.png" type="Texture" id=2]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/Bottle/Bottle7.png" type="Texture" id=3]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/Bottle/Bottle6.png" type="Texture" id=4]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/Bottle/Bottle5.png" type="Texture" id=5]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/Bottle/Bottle2.png" type="Texture" id=6]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/Bottle/Bottle3.png" type="Texture" id=7]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/Bottle/Bottle4.png" type="Texture" id=8]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/Bottle/Bottle8.png" type="Texture" id=9]
+[ext_resource path="res://mechanics/Hitbox.gd" type="Script" id=10]
+[ext_resource path="res://_Milkman/characters/milkman/states/BottleThrowDefaultState.gd" type="Script" id=11]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 2 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ), ExtResource( 5 ), ExtResource( 4 ), ExtResource( 3 ), ExtResource( 9 ) ],
+"loop": true,
+"name": "Bottle",
+"speed": 5.0
+} ]
+
+[node name="BaseProjectile" instance=ExtResource( 1 )]
+
+[node name="Sprite" parent="Flip" index="0"]
+frames = SubResource( 1 )
+animation = "Bottle"
+speed_scale = 4.0
+
+[node name="CollisionBox" parent="." index="2"]
+width = 6
+height = 6
+
+[node name="Hurtbox" parent="." index="3"]
+width = 6
+height = 6
+
+[node name="Default" parent="StateMachine" index="0"]
+script = ExtResource( 11 )
+__meta__ = {
+"_editor_description_": ""
+}
+sprite_animation = "Bottle"
+anim_length = 8
+loop_animation = true
+disable_at_end = true
+
+[node name="Hitbox2" type="Node2D" parent="StateMachine/Default" index="0"]
+z_index = 1000
+script = ExtResource( 10 )
+width = 5
+height = 5
+damage = 30
+damage_in_combo = 5
+hitbox_type = 4
+hitstun_ticks = 21
+victim_hitlag = 4
+combo_victim_hitlag = 0
+can_counter_hit = false
+sdi_modifier = "0.0"
+screenshake_amount = 2
+dir_x = "1.5"
+dir_y = "-.75"
+knockback = "2"
+launch_reversible = true
+start_tick = 1
+active_ticks = 0
+always_on = true

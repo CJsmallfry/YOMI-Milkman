@@ -1,0 +1,70 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://_Milkman/characters/milkman/states/BottleThrowDefaultState.gd" type="Script" id=1]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/SpecialDelivery/SpecialDelivery1.png" type="Texture" id=2]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/SpecialDelivery/SpecialDelivery2.png" type="Texture" id=3]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/SpecialDelivery/SpecialDelivery3.png" type="Texture" id=4]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/SpecialDelivery/SpecialDelivery5.png" type="Texture" id=5]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/SpecialDelivery/SpecialDelivery6.png" type="Texture" id=6]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/SpecialDelivery/SpecialDelivery4.png" type="Texture" id=7]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/SpecialDelivery/SpecialDelivery8.png" type="Texture" id=8]
+[ext_resource path="res://_Milkman/characters/milkman/ProjectileSprites/SpecialDelivery/SpecialDelivery7.png" type="Texture" id=9]
+[ext_resource path="res://projectile/BaseProjectile.tscn" type="PackedScene" id=10]
+[ext_resource path="res://mechanics/Hitbox.gd" type="Script" id=11]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 7 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 9 ), ExtResource( 8 ) ],
+"loop": true,
+"name": "SpecialDelivery",
+"speed": 5.0
+} ]
+
+[node name="BaseProjectile" instance=ExtResource( 10 )]
+
+[node name="Sprite" parent="Flip" index="0"]
+frames = SubResource( 1 )
+animation = "SpecialDelivery"
+speed_scale = 4.0
+
+[node name="CollisionBox" parent="." index="2"]
+width = 6
+height = 6
+
+[node name="Hurtbox" parent="." index="3"]
+width = 6
+height = 6
+
+[node name="Default" parent="StateMachine" index="0"]
+script = ExtResource( 1 )
+__meta__ = {
+"_editor_description_": ""
+}
+sprite_animation = "SpecialDelivery"
+anim_length = 8
+loop_animation = true
+disable_at_end = true
+
+[node name="Hitbox2" type="Node2D" parent="StateMachine/Default" index="0"]
+z_index = 1000
+script = ExtResource( 11 )
+width = 5
+height = 5
+damage = 75
+damage_in_combo = 10
+hitbox_type = 4
+hitstun_ticks = 26
+hitlag_ticks = 5
+victim_hitlag = 5
+combo_victim_hitlag = 0
+can_counter_hit = false
+sdi_modifier = "0.0"
+meter_gain_modifier = ".5"
+screenshake_amount = 2
+dir_x = "1.5"
+dir_y = "-.75"
+knockback = "4"
+launch_reversible = true
+start_tick = 1
+active_ticks = 0
+always_on = true
